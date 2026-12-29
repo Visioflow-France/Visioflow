@@ -358,6 +358,232 @@
   transform: translateY(-1px);
 }
 
+/* ── MENU « SERVICES » : déclencheur + mega-menu (desktop ≥ 1081px) ───────────── */
+.vf2-nav-drop {
+  position: relative;
+  display: inline-flex;
+}
+
+.vf2-nav-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: #4B5563;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.vf2-nav-drop-btn:hover,
+.vf2-nav-drop.open .vf2-nav-drop-btn {
+  color: #0a0a0a;
+}
+
+.vf2-nav-drop-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #0066FF, #00D4FF);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.vf2-nav-drop-btn:hover::after,
+.vf2-nav-drop.open .vf2-nav-drop-btn::after {
+  width: 100%;
+}
+
+.vf2-nav-drop-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.vf2-nav-drop.open .vf2-nav-drop-btn svg {
+  transform: rotate(180deg);
+}
+
+/* Panneau fixe, centré sous la pilule */
+.vf2-mega {
+  position: fixed;
+  top: calc(var(--vf2-nav-height) + 24px);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(860px, calc(100% - 32px));
+  background: #ffffff;
+  border: 1px solid rgba(10, 10, 10, 0.07);
+  border-radius: 24px;
+  box-shadow:
+    0 4px 8px rgba(10, 10, 10, 0.04),
+    0 30px 70px -16px rgba(10, 10, 10, 0.28);
+  padding: 14px;
+  z-index: 501;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  transform-origin: top center;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.35s;
+}
+
+.vf2-mega.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.vf2-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vf2-mega-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  color: #0a0a0a;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.vf2-mega-item:hover {
+  background: #F4F6F9;
+}
+
+.vf2-mega-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #0066FF, #00D4FF);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(0, 102, 255, 0.7);
+}
+
+.vf2-mega-ico svg {
+  width: 20px;
+  height: 20px;
+}
+
+.vf2-mega-item b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0a0a0a;
+}
+
+.vf2-mega-item > span > span {
+  display: block;
+  font-size: 12.5px;
+  color: #6B7280;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+
+.vf2-mega-item em {
+  display: block;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0066FF;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 7px;
+}
+
+.vf2-mega-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #0a0a0a;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vf2-mega-all:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(10, 10, 10, 0.55);
+}
+
+.vf2-mega-all svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.vf2-mega-all small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 3px;
+}
+
+/* ── Menu mobile : bloc Services ── */
+.vf2-dropdown-label {
+  display: block;
+  padding: 8px 16px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6B7280;
+}
+
+.vf2-dropdown-link.vf2-dropdown-service {
+  justify-content: flex-start;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.vf2-dropdown-service svg {
+  color: #0066FF;
+  flex-shrink: 0;
+}
+
+.vf2-dropdown-service-txt {
+  flex: 1;
+}
+
+.vf2-dropdown-service em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0066FF;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .vf2-nav-drop {
+    display: none;
+  }
+}
+
 /* ── BUTTONS ────────────────────────────────────────────────────────────────────── */
 .vf2-btn-primary {
   padding: 16px 36px;

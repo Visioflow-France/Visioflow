@@ -239,7 +239,9 @@ export default function ServicesPage() {
                 return (
                   <div
                     key={service.id}
+                    id={service.id}
                     className={`vf2-card vf2-service-card ${service.popular ? 'popular' : ''}`}
+                    style={{ scrollMarginTop: '110px' }}
                   >
                     {service.popular && <div className="vf2-service-badge">Populaire</div>}
 

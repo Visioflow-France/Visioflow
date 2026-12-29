@@ -44,6 +44,23 @@ const LEGAL_LINKS = [
   { href: '/cgv', label: 'CGV' },
 ];
 
+/* Expertises (grille publique) : accès direct à l'estimateur pré-rempli. */
+const SERVICE_LINKS = [
+  { href: '/estimer-ma-demande?type=vitrine', label: 'Site vitrine' },
+  { href: '/estimer-ma-demande?type=ecommerce', label: 'Boutique e-commerce' },
+  { href: '/estimer-ma-demande?type=pack-vitrine', label: 'Pack Site + Réseaux sociaux' },
+  { href: '/estimer-ma-demande?type=aucun&gb=1', label: 'Google Business' },
+  { href: '/services', label: 'Tous les tarifs' },
+];
+
+const BLOG_LINKS = [
+  { href: '/blog/guide-complet-creation-site-restaurant', label: 'Créer son site étape par étape' },
+  { href: '/blog/seo-local-restaurant-guide', label: 'SEO local & Google Business' },
+  { href: '/blog/erreur-creation-site-restaurant', label: '5 erreurs à éviter' },
+  { href: '/blog/photos-restaurant-conseils', label: 'Des photos qui donnent envie' },
+  { href: '/blog/comparatif-visioflow-wix-restaurant', label: 'VisioFlow ou Wix ?' },
+];
+
 export default function Footer() {
   const [cfg, setCfg] = useState(DEFAULTS);
 
@@ -98,6 +115,24 @@ export default function Footer() {
             </div>
           </nav>
 
+          <nav className="footer-col" aria-label="Services de pied de page">
+            <h4 className="footer-title">Services</h4>
+            <div className="footer-links">
+              {SERVICE_LINKS.map((l) => (
+                <Link key={l.href} href={l.href}>{l.label}</Link>
+              ))}
+            </div>
+          </nav>
+
+          <nav className="footer-col" aria-label="Conseils de pied de page">
+            <h4 className="footer-title">Conseils</h4>
+            <div className="footer-links">
+              {BLOG_LINKS.map((l) => (
+                <Link key={l.href} href={l.href}>{l.label}</Link>
+              ))}
+            </div>
+          </nav>
+
           <div className="footer-col">
             <h4 className="footer-title">Contact</h4>
             <div className="footer-links">
@@ -127,8 +162,10 @@ export default function Footer() {
 
       <style jsx>{`
         /* Filet de sécurité : tous les liens du footer restent blancs,
-           quoi que décident les feuilles globales ou le cache. */
-        .footer-container a {
+           quoi que décident les feuilles globales ou le cache.
+           :global() est requis : les <a> rendus par <Link> ne portent pas
+           la classe scoped de styled-jsx. */
+        .footer-container :global(a) {
           color: #fff !important;
         }
 
@@ -162,8 +199,8 @@ export default function Footer() {
         /* ── Colonnes ── */
         .footer-main {
           display: grid;
-          grid-template-columns: 1.4fr 1fr 1fr;
-          gap: 48px;
+          grid-template-columns: 1.5fr repeat(4, 1fr);
+          gap: 36px;
           padding: 52px 0 44px;
         }
 
@@ -285,14 +322,21 @@ export default function Footer() {
         }
 
         /* ── Responsive ── */
-        @media (max-width: 900px) {
+        @media (max-width: 1080px) {
           .footer-main {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1fr 1fr;
             gap: 36px;
           }
 
           .footer-brand {
             grid-column: 1 / -1;
+          }
+        }
+
+        @media (max-width: 700px) {
+          .footer-main {
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
           }
         }
 

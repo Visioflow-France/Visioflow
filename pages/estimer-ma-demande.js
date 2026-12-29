@@ -1,5 +1,6 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
 import {
@@ -114,6 +115,30 @@ export default function EstimerMaDemandePage() {
   const [phase, setPhase] = useState('form'); // form | sending | done | error
   const [touched, setTouched] = useState(false);
   const resultRef = useRef(null);
+  const router = useRouter();
+  const prefilledRef = useRef(false);
+
+  /* Pré-remplissage depuis l'URL : la page d'accueil et les menus renvoient
+     vers /estimer-ma-demande?type=…&networks=1&platforms=insta,fb&gb=1&urgent=1 */
+  useEffect(() => {
+    if (prefilledRef.current) return;
+    const q = router.query;
+    if (!q.type && !q.networks && !q.gb && !q.urgent) return;
+    prefilledRef.current = true;
+
+    const type = SITE_TYPES.some((s) => s.id === q.type) ? q.type : 'vitrine';
+    const platforms = String(q.platforms || '')
+      .split(',')
+      .filter((p) => PLATFORMS.some((x) => x.id === p));
+    setForm((f) => ({
+      ...f,
+      siteType: type,
+      networks: q.networks === '1',
+      googleBusiness: q.gb === '1',
+      urgent: q.urgent === '1',
+      platforms: platforms.length ? platforms : ['insta'],
+    }));
+  }, [router.query]);
 
   const estimate = computeEstimate(form);
 
